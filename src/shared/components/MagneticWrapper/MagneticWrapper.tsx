@@ -13,7 +13,7 @@ export const MagneticWrapper = ({ children }: { children: ReactNode }) => {
 
     if (isSoundEnabled) {
       if (!magnetAudioRef.current) {
-        magnetAudioRef.current = new Audio('/sounds/Magnet.mp3');
+        magnetAudioRef.current = new Audio('/sounds/Magnetism.mp3');
         magnetAudioRef.current.loop = true;
         magnetAudioRef.current.volume = 0.5;
       }
