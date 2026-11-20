@@ -76,7 +76,7 @@ export const HeroSection = () => {
             </MagneticWrapper>
           </div>
 
-          <a href="/resume.pdf" download className={styles.cvLink} onClick={handleDownloadClick}>
+          <a href="/CV. Maksym_Holia_Front-end_Developer.pdf" target="_blank" className={styles.cvLink} onClick={handleDownloadClick}>
             <Download size={16} />
             Download CV
           </a>
