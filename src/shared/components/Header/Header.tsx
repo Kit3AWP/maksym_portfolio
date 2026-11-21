@@ -1,17 +1,12 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { Menu, Volume2, VolumeX, X } from 'lucide-react';
-import { useSound } from '../../../context/SoundContext';
+import { useSound, type SoundKey } from '../../../context/SoundContext';
 import styles from './Header.module.scss';
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { isSoundEnabled, toggleSound } = useSound();
-
-  const onSoundRef = useRef<HTMLAudioElement | null>(null);
-  const offSoundRef = useRef<HTMLAudioElement | null>(null);
-
-  const navSoundsRef = useRef<Record<string, HTMLAudioElement>>({});
+  const { isSoundEnabled, toggleSound, playSound } = useSound();
 
   const activeSection = useActiveSection(['home', 'about', 'skills', 'projects', 'contacts']);
 
@@ -24,32 +19,24 @@ export const Header = () => {
   };
 
   const handleToggleSound = () => {
-    toggleSound();
-
     if (!isSoundEnabled) {
-      if (!onSoundRef.current) {
-        onSoundRef.current = new Audio('/sounds/SpeakerOn.mp3');
-      }
-      onSoundRef.current.currentTime = 0;
-      onSoundRef.current.play().catch(console.error);
+      playSound('speakerOn', { volume: 1, force: true });
     } else {
-      if (!offSoundRef.current) {
-        offSoundRef.current = new Audio('/sounds/SpeakerOff.mp3');
-      }
-      offSoundRef.current.currentTime = 0;
-      offSoundRef.current.play().catch(console.error);
+      playSound('speakerOff', { volume: 1, force: true });
     }
+
+    toggleSound();
   };
 
-  const navItems = [
-    { id: 'home', label: 'Home', soundSrc: '/sounds/Link1.mp3' },
-    { id: 'about', label: 'About', soundSrc: '/sounds/Link2.mp3' },
-    { id: 'skills', label: 'Skills', soundSrc: '/sounds/Link3.mp3' },
-    { id: 'projects', label: 'Projects', soundSrc: '/sounds/Link4.mp3' },
-    { id: 'contacts', label: 'Contact', soundSrc: '/sounds/Link5.mp3' },
+  const navItems: { id: string; label: string; soundKey: SoundKey }[] = [
+    { id: 'home', label: 'Home', soundKey: 'link1' },
+    { id: 'about', label: 'About', soundKey: 'link2' },
+    { id: 'skills', label: 'Skills', soundKey: 'link3' },
+    { id: 'projects', label: 'Projects', soundKey: 'link4' },
+    { id: 'contacts', label: 'Contact', soundKey: 'link5' },
   ];
 
-  const handleNavClick = (id: string, src: string) => {
+  const handleNavClick = (id: string, soundKey: SoundKey) => {
     setIsMenuOpen(false);
     if (id === 'home') {
       scrollToTop();
@@ -57,15 +44,7 @@ export const Header = () => {
       scrollTo(id);
     }
 
-
-    if (!isSoundEnabled) return;
-
-    if (!navSoundsRef.current[src]) {
-      navSoundsRef.current[src] = new Audio(src);
-    }
-
-    navSoundsRef.current[src].currentTime = 0;
-    navSoundsRef.current[src].play().catch(console.error);
+    playSound(soundKey, { volume: 1 });
   };
 
   return (
@@ -88,7 +67,7 @@ export const Header = () => {
             <button
               key={item.id}
               className={`${styles.navLink} ${activeSection === item.id ? styles.active : ''}`}
-              onClick={() => handleNavClick(item.id, item.soundSrc)}
+              onClick={() => handleNavClick(item.id, item.soundKey)}
             >
               {item.label}
             </button>

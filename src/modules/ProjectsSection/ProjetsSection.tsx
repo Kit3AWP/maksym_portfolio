@@ -57,7 +57,7 @@ export const ProjectsSection = () => {
             <ProjectCard
               key={index}
               project={project}
-              audioSrc="/sounds/ActiveTile.mp3"
+              soundKey="activeTile"
             />
           ))}
         </div>

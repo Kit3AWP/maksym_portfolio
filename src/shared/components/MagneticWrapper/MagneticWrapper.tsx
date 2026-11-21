@@ -1,23 +1,27 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useRef, useEffect, type ReactNode } from 'react';
 import { useSound } from '../../../context/SoundContext';
 
 export const MagneticWrapper = ({ children }: { children: ReactNode }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const { isSoundEnabled } = useSound();
-  
-  const magnetAudioRef = useRef<HTMLAudioElement | null>(null);
-  const magnetLeaveAudioRef = useRef<HTMLAudioElement | null>(null);
+  const { isSoundEnabled, getAudio, playSound } = useSound();
 
   const onMouseEnter = () => {
-    if (window.matchMedia('(hover: none)').matches || 'ontouchstart' in window) return;
+    if (
+      window.innerWidth <= 1024 ||
+      window.matchMedia('(hover: none)').matches ||
+      'ontouchstart' in window
+    ) {
+      return;
+    }
 
-    if (isSoundEnabled) {
-      if (!magnetAudioRef.current) {
-        magnetAudioRef.current = new Audio('/sounds/Magnetism.mp3');
-        magnetAudioRef.current.loop = true;
-        magnetAudioRef.current.volume = 0.5;
-      }
-      magnetAudioRef.current.play().catch(console.error);
+    if (!isSoundEnabled) return;
+
+    const magnetAudio = getAudio('magnetism');
+    if (magnetAudio) {
+      magnetAudio.loop = true;
+      magnetAudio.volume = 0.5;
+      magnetAudio.currentTime = 0;
+      magnetAudio.play().catch(console.error);
     }
   };
 
@@ -39,27 +43,24 @@ export const MagneticWrapper = ({ children }: { children: ReactNode }) => {
     if (window.innerWidth <= 1024 || window.matchMedia('(hover: none)').matches) return;
     if (ref.current) ref.current.style.transform = '';
 
-    if (magnetAudioRef.current) {
-      magnetAudioRef.current.pause();
-      magnetAudioRef.current.currentTime = 0;
+    const magnetAudio = getAudio('magnetism');
+    if (magnetAudio) {
+      magnetAudio.pause();
+      magnetAudio.currentTime = 0;
     }
 
-    if (isSoundEnabled) {
-      if (!magnetLeaveAudioRef.current) {
-        magnetLeaveAudioRef.current = new Audio('/sounds/MagnetismEnding.mp3');
-        magnetLeaveAudioRef.current.volume = 0.5;
-      }
-      magnetLeaveAudioRef.current.currentTime = 0;
-      magnetLeaveAudioRef.current.play().catch(console.error);
-    }
+    playSound('magnetismEnding', { volume: 0.5 });
   };
 
   useEffect(() => {
     return () => {
-      if (magnetAudioRef.current) magnetAudioRef.current.pause();
-      if (magnetLeaveAudioRef.current) magnetLeaveAudioRef.current.pause();
+      const magnetAudio = getAudio('magnetism');
+      if (magnetAudio) {
+        magnetAudio.pause();
+        magnetAudio.currentTime = 0;
+      }
     };
-  }, []);
+  }, [getAudio]);
 
   return (
     <div

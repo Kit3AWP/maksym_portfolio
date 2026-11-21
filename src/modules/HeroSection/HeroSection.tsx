@@ -2,7 +2,6 @@ import { TypeAnimation } from 'react-type-animation';
 import { ArrowRight, Download, Mail } from 'lucide-react';
 import { MagneticWrapper } from '../../shared/components/MagneticWrapper/MagneticWrapper';
 import { useSound } from '../../context/SoundContext';
-import { useRef } from 'react';
 import myPhoto from '../../assets/images/avatar.jpg';
 import styles from './HeroSection.module.scss';
 
@@ -17,20 +16,7 @@ export const HeroSection = () => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const { isSoundEnabled } = useSound();
-  const downloadSoundRef = useRef<HTMLAudioElement | null>(null);
-
-  const handleDownloadClick = () => {
-    if (!isSoundEnabled) return;
-
-    if (!downloadSoundRef.current) {
-      downloadSoundRef.current = new Audio('/sounds/Download.mp3');
-      downloadSoundRef.current.volume = 0.5;
-    }
-
-    downloadSoundRef.current.currentTime = 0;
-    downloadSoundRef.current.play().catch(console.error);
-  };
+  const { playSound } = useSound();
 
   return (
     <section className={styles.hero} id="home">
@@ -76,7 +62,12 @@ export const HeroSection = () => {
             </MagneticWrapper>
           </div>
 
-          <a href="/CV. Maksym_Holia_Front-end_Developer.pdf" target="_blank" className={styles.cvLink} onClick={handleDownloadClick}>
+          <a
+            href="/CV. Maksym_Holia_Front-end_Developer.pdf"
+            target="_blank"
+            className={styles.cvLink}
+            onClick={() => playSound('download', { volume: 0.5 })}
+          >
             <Download size={16} />
             Download CV
           </a>

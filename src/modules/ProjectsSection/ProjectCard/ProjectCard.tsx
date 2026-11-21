@@ -1,7 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { SiGithub } from 'react-icons/si';
 import { ExternalLink } from 'lucide-react';
-import { useSound } from '../../../context/SoundContext';
+import { useSound, type SoundKey } from '../../../context/SoundContext';
 import styles from '../ProjectsSection.module.scss';
 
 interface Project {
@@ -15,20 +15,13 @@ interface Project {
 
 interface ProjectCardProps {
   project: Project;
-  audioSrc: string;
+  soundKey: SoundKey;
 }
 
-export const ProjectCard = ({ project, audioSrc }: ProjectCardProps) => {
+export const ProjectCard = ({ project, soundKey }: ProjectCardProps) => {
   const cardRef = useRef<HTMLDivElement>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-
-  const { isSoundEnabled } = useSound();
-
-  useEffect(() => {
-    if (!isSoundEnabled && audioRef.current) {
-      audioRef.current.pause();
-    }
-  }, [isSoundEnabled]);
+  const cardAudioRef = useRef<HTMLAudioElement | null>(null);
+  const { isSoundEnabled, createAudioInstance } = useSound();
 
   const handleMouseEnter = () => {
     if (
@@ -41,12 +34,18 @@ export const ProjectCard = ({ project, audioSrc }: ProjectCardProps) => {
 
     if (!isSoundEnabled) return;
 
-    if (!audioRef.current) {
-      audioRef.current = new Audio(audioSrc);
-      audioRef.current.volume = 0.8;
+    if (!cardAudioRef.current) {
+      cardAudioRef.current = createAudioInstance(soundKey) ?? null;
     }
 
-    audioRef.current.play().catch((err) => console.log('Browser waiting for a click:', err));
+    const audio = cardAudioRef.current;
+    if (audio) {
+      audio.volume = 0.8;
+      if (audio.paused) {
+        audio.playbackRate = 1;
+      }
+      audio.play().catch((err) => console.log('Browser waiting for a click:', err));
+    }
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -62,10 +61,10 @@ export const ProjectCard = ({ project, audioSrc }: ProjectCardProps) => {
 
     cardRef.current.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
 
-    if (audioRef.current) {
+    const audio = cardAudioRef.current;
+    if (audio && !audio.paused) {
       const intensity = Math.sqrt(x * x + y * y);
-
-      audioRef.current.playbackRate = 1 + intensity * 0.3;
+      audio.playbackRate = 1 + intensity * 0.3;
     }
 
     const percentX = ((e.clientX - rect.left) / rect.width) * 100;

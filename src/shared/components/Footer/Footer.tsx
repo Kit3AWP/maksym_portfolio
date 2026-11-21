@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import { ArrowUp, Mail, Send } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import { FaLinkedin } from 'react-icons/fa';
@@ -6,9 +5,7 @@ import { useSound } from '../../../context/SoundContext';
 import styles from './Footer.module.scss';
 
 export const Footer = () => {
-  const backSoundRef = useRef<HTMLAudioElement | null>(null);
-
-  const { isSoundEnabled } = useSound();
+  const { playSound } = useSound();
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -19,18 +16,10 @@ export const Footer = () => {
 
     setTimeout(() => {
       document.body.style.pointerEvents = '';
-    }, 1000)
+    }, 1000);
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
-
-    if (!isSoundEnabled) return;
-
-    if (!backSoundRef.current) {
-      backSoundRef.current = new Audio('/sounds/Back.mp3');
-    }
-
-    backSoundRef.current.currentTime = 0;
-    backSoundRef.current.play().catch((err) => console.log(err));
+    playSound('back', { volume: 1 });
   };
 
   return (
