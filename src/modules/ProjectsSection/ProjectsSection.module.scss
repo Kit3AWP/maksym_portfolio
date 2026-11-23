@@ -21,7 +21,11 @@
 }
 
 .header {
-  margin-bottom: 60px;
+  margin-bottom: 72px;
+
+  @include on-tablet {
+    margin-bottom: 48px;
+  }
 
   @include on-phone {
     margin-bottom: 40px;
@@ -35,7 +39,7 @@
   align-items: center;
   gap: 16px;
   margin: 0;
-  
+
   .tag {
     font-family: var(--font-tech);
     font-size: 1.2rem;
@@ -58,13 +62,50 @@
   }
 }
 
-.grid {
+.projectsList {
+  display: flex;
+  flex-direction: column;
+  gap: 110px;
+
+  @include on-tablet {
+    gap: 72px;
+  }
+
+  @include on-phone {
+    gap: 56px;
+  }
+}
+
+.projectRow {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 56px;
+  align-items: center;
+
+  &:nth-child(even) {
+    grid-template-columns: 1fr 1.15fr;
+
+    .previewColumn {
+      order: 2;
+    }
+
+    .infoColumn {
+      order: 1;
+    }
+  }
 
   @include on-tablet {
     grid-template-columns: 1fr;
+    gap: 28px;
+
+    &:nth-child(even) {
+      grid-template-columns: 1fr;
+
+      .previewColumn,
+      .infoColumn {
+        order: unset;
+      }
+    }
   }
 
   @include on-phone {
@@ -72,35 +113,19 @@
   }
 }
 
-.glare {
-  position: absolute;
-  top: 0;
-  left: 0;
+.previewColumn {
   width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 10;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  
-  background: radial-gradient(
-    circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
-    rgba(255, 255, 255, 0.05) 0%,
-    transparent 60%
-  );
 }
 
-.card {
+.previewTile {
   background: rgba(var(--bg-card-rgb), 0.4);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(var(--text-primary-rgb), 0.05);
-  border-radius: 24px;
+  border: 1px solid rgba(var(--text-primary-rgb), 0.06);
+  border-radius: 20px;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.3s ease, border-color 0.3s ease;
   position: relative;
+  transition: transform 0.12s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
 
   &::before {
     content: '';
@@ -114,7 +139,8 @@
   }
 
   &:hover {
-    border-color: rgba(var(--color-accent-rgb), 0.3);
+    border-color: rgba(var(--color-accent-rgb), 0.35);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
 
     .glare {
       opacity: 1;
@@ -122,41 +148,61 @@
   }
 
   @include on-phone {
-    border-radius: 20px;
+    border-radius: 16px;
   }
+}
+
+.glare {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+
+  background: radial-gradient(
+    circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.06) 0%,
+    transparent 60%
+  );
 }
 
 .imageWrapper {
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-bottom: 1px solid rgba(var(--text-primary-rgb), 0.05);
   background: rgba(var(--bg-card-rgb), 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .image {
   width: 100%;
   height: 100%;
-  object-fit: contain; 
-  transition: transform 0.5s ease;
+  object-fit: contain;
+  display: block;
 }
 
-.content {
-  padding: 32px;
+.infoColumn {
   display: flex;
   flex-direction: column;
-  flex-grow: 1;
-
-  @include on-phone {
-    padding: 24px 20px;
-  }
+  align-items: flex-start;
 }
 
 .projectTitle {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   color: var(--text-primary);
   margin: 0 0 16px 0;
   font-weight: 600;
+  line-height: 1.25;
+
+  @include on-tablet {
+    font-size: 1.5rem;
+  }
 
   @include on-phone {
     font-size: 1.3rem;
@@ -166,14 +212,13 @@
 
 .projectDesc {
   color: var(--text-secondary);
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: 1.05rem;
+  line-height: 1.65;
   margin: 0 0 24px 0;
-  flex-grow: 1;
 
   @include on-phone {
     font-size: 0.95rem;
-    line-height: 1.5;
+    line-height: 1.55;
     margin-bottom: 20px;
   }
 }
@@ -211,7 +256,7 @@
   gap: 16px;
 
   @include on-phone {
-    flex-direction: column;
+    width: 100%;
     gap: 12px;
   }
 }
@@ -226,7 +271,8 @@
   color: var(--text-primary);
   text-decoration: none;
   background: rgba(var(--text-primary-rgb), 0.05);
-  padding: 10px 20px;
+  border: 1px solid rgba(var(--text-primary-rgb), 0.06);
+  padding: 10px 22px;
   border-radius: 8px;
   transition: all 0.3s ease;
 
@@ -237,6 +283,7 @@
 
   &:hover {
     background: rgba(var(--color-accent-rgb), 0.15);
+    border-color: rgba(var(--color-accent-rgb), 0.3);
     color: var(--color-accent);
   }
 }

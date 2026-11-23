@@ -14,6 +14,7 @@ import { TbApi } from 'react-icons/tb';
 import { BsRobot } from 'react-icons/bs';
 import { MonitorSmartphone } from 'lucide-react';
 import styles from './SkillsSection.module.scss';
+import { RevealOnScroll } from '../../shared/components/RevealOnScroll';
 
 export const SkillsSection = () => {
   const skills: {
@@ -52,28 +53,37 @@ export const SkillsSection = () => {
     <section id="skills" className={styles.skillsSection}>
       <div className={styles.container}>
         <div className={styles.header}>
-          <span className={styles.subtitle}>SKILLS & EXPERTISE</span>
-          <h2 className={styles.title}>
-            <span className={styles.tag}>&lt;h2&gt;</span>
-            My Tech Stack
-            <span className={styles.tag}>&lt;/h2&gt;</span>
-          </h2>
-          <p className={styles.description}>
-            Proficient in modern web technologies and frameworks, constantly expanding my skill set.
-          </p>
+          <RevealOnScroll delay={100}>
+            <span className={styles.subtitle}>SKILLS & EXPERTISE</span>
+          </RevealOnScroll>
+          <RevealOnScroll delay={100}>
+            <h2 className={styles.title}>
+              <span className={styles.tag}>&lt;h2&gt;</span>
+              My Tech Stack
+              <span className={styles.tag}>&lt;/h2&gt;</span>
+            </h2>
+          </RevealOnScroll>
+          <RevealOnScroll delay={100}>
+            <p className={styles.description}>
+              Proficient in modern web technologies and frameworks, constantly expanding my skill
+              set.
+            </p>
+          </RevealOnScroll>
         </div>
 
         <div className={styles.grid}>
           {skills.map((skill, index) => (
-            <div
-              key={index}
-              className={styles.card}
-              style={{ '--hover-color': skill.color } as React.CSSProperties}
-              onClick={() => playSound(skill.soundKey, { volume: 1 })}
-            >
-              <div className={styles.iconWrapper}>{skill.icon}</div>
-              <span className={styles.skillName}>{skill.name}</span>
-            </div>
+            <RevealOnScroll delay={100}>
+              <div
+                key={index}
+                className={styles.card}
+                style={{ '--hover-color': skill.color } as React.CSSProperties}
+                onClick={() => playSound(skill.soundKey, { volume: 1 })}
+              >
+                <div className={styles.iconWrapper}>{skill.icon}</div>
+                <span className={styles.skillName}>{skill.name}</span>
+              </div>
+            </RevealOnScroll>
           ))}
         </div>
       </div>

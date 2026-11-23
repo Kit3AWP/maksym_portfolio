@@ -1,3 +1,4 @@
+import { RevealOnScroll } from '../../shared/components/RevealOnScroll';
 import { ProjectCard } from './ProjectCard/ProjectCard';
 import styles from './ProjectsSection.module.scss';
 
@@ -45,20 +46,18 @@ export const ProjectsSection = () => {
     <section id="projects" className={styles.projectsSection}>
       <div className={styles.container}>
         <div className={styles.header}>
-          <h2 className={styles.title}>
-            <span className={styles.tag}>&lt;h2&gt;</span>
-            Featured Projects
-            <span className={styles.tag}>&lt;/h2&gt;</span>
-          </h2>
+          <RevealOnScroll delay={100}>
+            <h2 className={styles.title}>
+              <span className={styles.tag}>&lt;h2&gt;</span>
+              Featured Projects
+              <span className={styles.tag}>&lt;/h2&gt;</span>
+            </h2>
+          </RevealOnScroll>
         </div>
 
-        <div className={styles.grid}>
+        <div className={styles.projectsList}>
           {projects.map((project, index) => (
-            <ProjectCard
-              key={index}
-              project={project}
-              soundKey="activeTile"
-            />
+            <ProjectCard key={index} project={project} soundKey="activeTile" />
           ))}
         </div>
       </div>

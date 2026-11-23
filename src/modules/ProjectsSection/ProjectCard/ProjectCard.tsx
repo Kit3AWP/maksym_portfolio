@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { SiGithub } from 'react-icons/si';
 import { ExternalLink } from 'lucide-react';
 import { useSound, type SoundKey } from '../../../context/SoundContext';
+import { RevealOnScroll } from '../../../shared/components/RevealOnScroll';
 import styles from '../ProjectsSection.module.scss';
 
 interface Project {
@@ -19,20 +20,18 @@ interface ProjectCardProps {
 }
 
 export const ProjectCard = ({ project, soundKey }: ProjectCardProps) => {
-  const cardRef = useRef<HTMLDivElement>(null);
+  const tileRef = useRef<HTMLDivElement>(null);
   const cardAudioRef = useRef<HTMLAudioElement | null>(null);
   const { isSoundEnabled, createAudioInstance } = useSound();
 
-  const handleMouseEnter = () => {
-    if (
-      window.matchMedia('(hover: none)').matches ||
-      'ontouchstart' in window ||
-      navigator.maxTouchPoints > 0
-    ) {
-      return;
-    }
+  const isTouchOrSmallScreen = () =>
+    window.innerWidth <= 1024 ||
+    window.matchMedia('(hover: none)').matches ||
+    'ontouchstart' in window ||
+    navigator.maxTouchPoints > 0;
 
-    if (!isSoundEnabled) return;
+  const handleMouseEnter = () => {
+    if (isTouchOrSmallScreen() || !isSoundEnabled) return;
 
     if (!cardAudioRef.current) {
       cardAudioRef.current = createAudioInstance(soundKey) ?? null;
@@ -49,17 +48,17 @@ export const ProjectCard = ({ project, soundKey }: ProjectCardProps) => {
   };
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
+    if (isTouchOrSmallScreen() || !tileRef.current) return;
 
-    const rect = cardRef.current.getBoundingClientRect();
+    const rect = tileRef.current.getBoundingClientRect();
 
     const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const y = ((e.clientY - rect.top) / rect.height) * 2 - 1;
 
-    const rotateX = y * -2;
-    const rotateY = x * 2;
+    const rotateX = y * -2.5;
+    const rotateY = x * 2.5;
 
-    cardRef.current.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
+    tileRef.current.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
 
     const audio = cardAudioRef.current;
     if (audio && !audio.paused) {
@@ -70,39 +69,47 @@ export const ProjectCard = ({ project, soundKey }: ProjectCardProps) => {
     const percentX = ((e.clientX - rect.left) / rect.width) * 100;
     const percentY = ((e.clientY - rect.top) / rect.height) * 100;
 
-    cardRef.current.style.setProperty('--mouse-x', `${percentX}%`);
-    cardRef.current.style.setProperty('--mouse-y', `${percentY}%`);
+    tileRef.current.style.setProperty('--mouse-x', `${percentX}%`);
+    tileRef.current.style.setProperty('--mouse-y', `${percentY}%`);
   };
 
   const handleMouseLeave = () => {
-    if (!cardRef.current) return;
+    if (!tileRef.current) return;
 
-    cardRef.current.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-
-    cardRef.current.style.setProperty('--mouse-x', '50%');
-    cardRef.current.style.setProperty('--mouse-y', '50%');
+    tileRef.current.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+    tileRef.current.style.setProperty('--mouse-x', '50%');
+    tileRef.current.style.setProperty('--mouse-y', '50%');
   };
 
   return (
-    <div style={{ perspective: '1000px', height: '100%' }}>
-      <div
-        ref={cardRef}
-        className={styles.card}
-        style={{ transition: 'transform 0.1s ease-out', height: '100%' }}
-        onMouseEnter={handleMouseEnter}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-      >
-        <div className={styles.glare} />
+    <article className={styles.projectRow}>
+      <div className={styles.previewColumn}>
+        <RevealOnScroll delay={100}>
+          <div
+            ref={tileRef}
+            className={styles.previewTile}
+            onMouseEnter={handleMouseEnter}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+          >
+            <div className={styles.glare} />
 
-        <div className={styles.imageWrapper}>
-          <img src={project.image} alt={project.title} className={styles.image} />
-        </div>
+            <div className={styles.imageWrapper}>
+              <img src={project.image} alt={project.title} className={styles.image} />
+            </div>
+          </div>
+        </RevealOnScroll>
+      </div>
 
-        <div className={styles.content}>
+      <div className={styles.infoColumn}>
+        <RevealOnScroll delay={100}>
           <h3 className={styles.projectTitle}>{project.title}</h3>
+        </RevealOnScroll>
+        <RevealOnScroll delay={100}>
           <p className={styles.projectDesc}>{project.description}</p>
+        </RevealOnScroll>
 
+        <RevealOnScroll delay={100}>
           <div className={styles.techStack}>
             {project.tech.map((tech, i) => (
               <span key={i} className={styles.techTag}>
@@ -110,7 +117,9 @@ export const ProjectCard = ({ project, soundKey }: ProjectCardProps) => {
               </span>
             ))}
           </div>
+        </RevealOnScroll>
 
+        <RevealOnScroll delay={100}>
           <div className={styles.links}>
             <a
               href={project.github}
@@ -131,8 +140,8 @@ export const ProjectCard = ({ project, soundKey }: ProjectCardProps) => {
               <span>Live Demo</span>
             </a>
           </div>
-        </div>
+        </RevealOnScroll>
       </div>
-    </div>
+    </article>
   );
 };

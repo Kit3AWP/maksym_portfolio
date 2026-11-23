@@ -20,7 +20,7 @@
 .glassContainer {
   width: 100%;
   max-width: 1200px;
-  background: rgba(var(--bg-card-rgb), 0.4);
+  background: rgba(var(--bg-card-rgb), 0.2);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(var(--text-primary-rgb), 0.05);
@@ -37,7 +37,7 @@
     left: 0;
     width: 100%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(var(--color-accent-rgb), 0.5), transparent);
+    background: linear-gradient(90deg, transparent, rgba(var(--color-accent-rgb), 0.3), transparent);
   }
 
   @include on-tablet {

@@ -71,11 +71,11 @@
 }
 
 .description {
+  margin: 0 auto;
   color: var(--text-secondary);
   font-size: 1.1rem;
   max-width: 500px;
   line-height: 1.6;
-  margin: 0;
 
   @include on-tablet {
     font-size: 1rem;
@@ -105,7 +105,7 @@
 }
 
 .contactCard {
-  background: rgba(var(--bg-card-rgb), 0.4);
+  background: rgba(var(--bg-card-rgb), 0.2);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(var(--text-primary-rgb), 0.05);

@@ -3,6 +3,7 @@ import { Mail, Send, Check, ExternalLink, Copy } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
 import { FaLinkedin } from 'react-icons/fa';
 import { useSound, type SoundKey } from '../../context/SoundContext';
+import { RevealOnScroll } from '../../shared/components/RevealOnScroll';
 import styles from './ContactsSection.module.scss';
 
 export const ContactsSection = () => {
@@ -82,46 +83,52 @@ export const ContactsSection = () => {
     <section id="contacts" className={styles.contactsSection}>
       <div className={styles.container}>
         <div className={styles.header}>
-          <h2 className={styles.title}>
-            <span className={styles.tag}>&lt;h2&gt;</span>
-            Let's Connect
-            <span className={styles.tag}>&lt;/h2&gt;</span>
-          </h2>
-          <p className={styles.description}>
-            I'm currently looking for new opportunities. Whether you have a question or just want to
-            say hi, feel free to reach out!
-          </p>
+          <RevealOnScroll delay={100}>
+            <h2 className={styles.title}>
+              <span className={styles.tag}>&lt;h2&gt;</span>
+              Let's Connect
+              <span className={styles.tag}>&lt;/h2&gt;</span>
+            </h2>
+          </RevealOnScroll>
+          <RevealOnScroll delay={100}>
+            <p className={styles.description}>
+              I'm currently looking for new opportunities. Whether you have a question or just want
+              to say hi, feel free to reach out!
+            </p>
+          </RevealOnScroll>
         </div>
 
         <div className={styles.grid}>
           {contacts.map((contact, index) => (
-            <a
-              key={index}
-              href={contact.href}
-              target={contact.isEmail ? undefined : '_blank'}
-              rel="noopener noreferrer"
-              className={`${styles.contactCard} ${contact.isEmail && copied ? styles.copiedState : ''}`}
-              onClick={contact.isEmail ? handleCopyEmail : handleCardClick}
-              onMouseEnter={() => handleCardHover(contact.soundKey)}
-            >
-              <div className={styles.iconWrapper}>{contact.icon}</div>
-              <div className={styles.contactInfo}>
-                <span className={styles.label}>{contact.label}</span>
-                <span className={styles.value}>{contact.value}</span>
-              </div>
+            <RevealOnScroll delay={100}>
+              <a
+                key={index}
+                href={contact.href}
+                target={contact.isEmail ? undefined : '_blank'}
+                rel="noopener noreferrer"
+                className={`${styles.contactCard} ${contact.isEmail && copied ? styles.copiedState : ''}`}
+                onClick={contact.isEmail ? handleCopyEmail : handleCardClick}
+                onMouseEnter={() => handleCardHover(contact.soundKey)}
+              >
+                <div className={styles.iconWrapper}>{contact.icon}</div>
+                <div className={styles.contactInfo}>
+                  <span className={styles.label}>{contact.label}</span>
+                  <span className={styles.value}>{contact.value}</span>
+                </div>
 
-              <div className={styles.externalIcon}>
-                {contact.isEmail ? (
-                  copied ? (
-                    <Check size={20} />
+                <div className={styles.externalIcon}>
+                  {contact.isEmail ? (
+                    copied ? (
+                      <Check size={20} />
+                    ) : (
+                      <Copy size={20} />
+                    )
                   ) : (
-                    <Copy size={20} />
-                  )
-                ) : (
-                  <ExternalLink size={20} />
-                )}
-              </div>
-            </a>
+                    <ExternalLink size={20} />
+                  )}
+                </div>
+              </a>
+            </RevealOnScroll>
           ))}
         </div>
       </div>
