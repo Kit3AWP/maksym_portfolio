@@ -66,7 +66,7 @@ export const HeroSection = () => {
             href="/CV. Maksym_Holia_Front-end_Developer.pdf"
             target="_blank"
             className={styles.cvLink}
-            onClick={() => playSound('download', { volume: 0.5 })}
+            onClick={() => playSound('download', { volume: 0.6 })}
           >
             <Download size={16} />
             Download CV

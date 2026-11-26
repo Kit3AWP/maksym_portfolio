@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { HeroSection } from './modules/HeroSection';
 import { AboutSection } from './modules/AboutSection';
 import { ProjectsSection } from './modules/ProjectsSection';
@@ -20,6 +21,7 @@ export const App = () => {
       </main>
       <Footer />
       <CursorEffects />
+      <Analytics />
     </>
   );
 };
