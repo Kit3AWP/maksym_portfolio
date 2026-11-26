@@ -4,6 +4,7 @@ import { SiGithub } from 'react-icons/si';
 import { FaLinkedin } from 'react-icons/fa';
 import { useSound, type SoundKey } from '../../context/SoundContext';
 import { RevealOnScroll } from '../../shared/components/RevealOnScroll';
+import { trackEvent } from '../../utils/analytics';
 import styles from './ContactsSection.module.scss';
 
 export const ContactsSection = () => {
@@ -100,14 +101,21 @@ export const ContactsSection = () => {
 
         <div className={styles.grid}>
           {contacts.map((contact, index) => (
-            <RevealOnScroll delay={100}>
+            <RevealOnScroll delay={100} key={index}>
               <a
-                key={index}
                 href={contact.href}
                 target={contact.isEmail ? undefined : '_blank'}
                 rel="noopener noreferrer"
                 className={`${styles.contactCard} ${contact.isEmail && copied ? styles.copiedState : ''}`}
-                onClick={contact.isEmail ? handleCopyEmail : handleCardClick}
+                onClick={(e) => {
+                  if (contact.isEmail) {
+                    handleCopyEmail(e);
+                    trackEvent('contact_email_copy');
+                  } else {
+                    handleCardClick();
+                    trackEvent('contact_link_click', { platform: contact.label });
+                  }
+                }}
                 onMouseEnter={() => handleCardHover(contact.soundKey)}
               >
                 <div className={styles.iconWrapper}>{contact.icon}</div>

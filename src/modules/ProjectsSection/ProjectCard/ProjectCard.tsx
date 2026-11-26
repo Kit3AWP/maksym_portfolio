@@ -126,6 +126,8 @@ export const ProjectCard = ({ project, soundKey }: ProjectCardProps) => {
               target="_blank"
               rel="noopener noreferrer"
               className={styles.linkBtn}
+              data-umami-event="project_code_click"
+              data-umami-event-project={project.title}
             >
               <SiGithub size={18} />
               <span>Code</span>
@@ -135,6 +137,8 @@ export const ProjectCard = ({ project, soundKey }: ProjectCardProps) => {
               target="_blank"
               rel="noopener noreferrer"
               className={styles.linkBtn}
+              data-umami-event="project_demo_click"
+              data-umami-event-project={project.title}
             >
               <ExternalLink size={18} />
               <span>Live Demo</span>

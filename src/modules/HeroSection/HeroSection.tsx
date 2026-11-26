@@ -2,6 +2,7 @@ import { TypeAnimation } from 'react-type-animation';
 import { ArrowRight, Download, Mail } from 'lucide-react';
 import { MagneticWrapper } from '../../shared/components/MagneticWrapper/MagneticWrapper';
 import { useSound } from '../../context/SoundContext';
+import { trackEvent } from '../../utils/analytics';
 import myPhoto from '../../assets/images/avatar.jpg';
 import styles from './HeroSection.module.scss';
 
@@ -50,13 +51,13 @@ export const HeroSection = () => {
         <div className={styles.actions}>
           <div className={styles.mainButtons}>
             <MagneticWrapper>
-              <button className={styles.primaryBtn} onClick={() => scrollTo('projects')}>
+              <button className={styles.primaryBtn} onClick={() => scrollTo('projects')} data-umami-event="view_projects">
                 View Projects <ArrowRight size={18} className={styles.arrow} />
               </button>
             </MagneticWrapper>
 
             <MagneticWrapper>
-              <button className={styles.secondaryBtn} onClick={() => scrollTo('contacts')}>
+              <button className={styles.secondaryBtn} onClick={() => scrollTo('contacts')} data-umami-event="contact_me">
                 Contact Me <Mail size={18} className={styles.mail} />
               </button>
             </MagneticWrapper>
@@ -66,7 +67,10 @@ export const HeroSection = () => {
             href="/CV. Maksym_Holia_Front-end_Developer.pdf"
             target="_blank"
             className={styles.cvLink}
-            onClick={() => playSound('download', { volume: 0.6 })}
+            onClick={() => {
+              trackEvent('download_cv');
+              playSound('download', { volume: 0.6 });
+            }}
           >
             <Download size={16} />
             Download CV
