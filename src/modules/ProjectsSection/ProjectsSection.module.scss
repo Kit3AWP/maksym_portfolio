@@ -287,3 +287,68 @@
     color: var(--color-accent);
   }
 }
+
+// !!! temporal styles !!!
+.disabledBtn {
+  position: relative;
+  opacity: 0.6;
+  cursor: default;
+
+  &:hover {
+    background: rgba(var(--text-primary-rgb), 0.05);
+    border-color: rgba(var(--text-primary-rgb), 0.06);
+    color: var(--text-primary);
+
+    .tooltip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+
+      @include on-phone {
+        transform: translateY(0);
+      }
+    }
+  }
+}
+
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  background: rgba(20, 20, 23, 0.95);
+  backdrop-filter: blur(8px);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(var(--text-primary-rgb), 0.12);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 20;
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+
+  @include on-phone {
+    left: auto;
+    right: 0;
+    transform: translateY(6px);
+    white-space: normal;
+    width: max-content;
+    max-width: 240px;
+    text-align: center;
+  }
+}
+
+.tooltipVisible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+
+  @include on-phone {
+    transform: translateY(0);
+  }
+}

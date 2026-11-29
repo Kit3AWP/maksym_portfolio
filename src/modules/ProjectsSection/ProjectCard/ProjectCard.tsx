@@ -1,8 +1,9 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { SiGithub } from 'react-icons/si';
 import { ExternalLink } from 'lucide-react';
 import { useSound, type SoundKey } from '../../../context/SoundContext';
 import { RevealOnScroll } from '../../../shared/components/RevealOnScroll';
+import { trackEvent } from '../../../utils/analytics';
 import styles from '../ProjectsSection.module.scss';
 
 interface Project {
@@ -11,7 +12,7 @@ interface Project {
   image: string;
   tech: string[];
   github: string;
-  demo: string;
+  demo?: string;
 }
 
 interface ProjectCardProps {
@@ -23,6 +24,27 @@ export const ProjectCard = ({ project, soundKey }: ProjectCardProps) => {
   const tileRef = useRef<HTMLDivElement>(null);
   const cardAudioRef = useRef<HTMLAudioElement | null>(null);
   const { isSoundEnabled, createAudioInstance } = useSound();
+
+  // !!! Changed code !!!
+
+  const [showTooltip, setShowTooltip] = useState(false);
+
+  useEffect(() => {
+    if (!showTooltip) return;
+
+    const timer = setTimeout(() => {
+      setShowTooltip(false);
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [showTooltip]);
+
+  const handleOfflineDemoClick = () => {
+    setShowTooltip((prev) => !prev);
+    trackEvent('project_demo_offline_click', { project: project.title });
+  };
+
+  // !!! Changed code above !!!
 
   const isTouchOrSmallScreen = () =>
     window.innerWidth <= 1024 ||
@@ -132,17 +154,37 @@ export const ProjectCard = ({ project, soundKey }: ProjectCardProps) => {
               <SiGithub size={18} />
               <span>Code</span>
             </a>
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.linkBtn}
-              data-umami-event="project_demo_click"
-              data-umami-event-project={project.title}
-            >
-              <ExternalLink size={18} />
-              <span>Live Demo</span>
-            </a>
+            {/* !!! changed code !!! */}
+            {project.demo ? (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.linkBtn}
+                onClick={() => trackEvent('project_demo_click', { project: project.title })}
+              >
+                <ExternalLink size={18} />
+                <span>Live Demo</span>
+              </a>
+            ) : (
+              <button
+                type="button"
+                className={`${styles.linkBtn} ${styles.disabledBtn}`}
+                onClick={handleOfflineDemoClick}
+                onMouseLeave={() => setShowTooltip(false)}
+                aria-label="Live demo is temporarily unavailable"
+              >
+                <ExternalLink size={18} />
+                <span>Live Demo</span>
+
+                <span
+                  className={`${styles.tooltip} ${showTooltip ? styles.tooltipVisible : ''}`}
+                  role="tooltip"
+                >
+                  Sorry, demo is temporarily doesn't work (server maintenance)
+                </span>
+              </button>
+            )}
           </div>
         </RevealOnScroll>
       </div>

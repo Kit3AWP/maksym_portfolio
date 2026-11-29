@@ -10,7 +10,7 @@ export const ProjectsSection = () => {
         'A dynamic web application for finding gifts, featuring advanced product filtering, smooth loading animations, personal profile and interactive wishlist management.',
       tech: ['React', 'Redux', 'TypeScript', 'REST API', 'Docker', 'SCSS'],
       github: 'https://github.com/eugeneermakov696/gift-finder-app',
-      demo: 'https://frontend-test-3fea.up.railway.app',
+      // demo: 'https://frontend-test-3fea.up.railway.app',
       image: '/screenshots/GiftFinder.webp',
     },
     {
