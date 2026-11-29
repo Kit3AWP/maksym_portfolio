@@ -10,7 +10,10 @@ export const ProjectsSection = () => {
         'A dynamic web application for finding gifts, featuring advanced product filtering, smooth loading animations, personal profile and interactive wishlist management.',
       tech: ['React', 'Redux', 'TypeScript', 'REST API', 'Docker', 'SCSS'],
       github: 'https://github.com/eugeneermakov696/gift-finder-app',
-      // demo: 'https://frontend-test-3fea.up.railway.app',
+      // TODO: повернути лінк на демо після підняття сервера
+      // demo: 'https://www.giftly.cloud',
+      demoTooltip: 'Sorry, demo is temporarily doesn\'t work (server maintenance)',
+      isDemoDisabled: true,
       image: '/screenshots/GiftFinder.webp',
     },
     {
@@ -28,7 +31,7 @@ export const ProjectsSection = () => {
         'A modern, responsive developer portfolio (the one you are viewing right now) featuring a custom glassmorphism design system, custom sound effects and CSS animations.',
       tech: ['React', 'TypeScript', 'Vite', 'SCSS modules'],
       github: 'https://github.com/Kit3AWP/maksym_portfolio',
-      demo: 'https://maksym-portfolio-three.vercel.app',
+      demoTooltip: "You're already viewing the live demo of this project!",
       image: '/screenshots/Portfolio.webp',
     },
     {

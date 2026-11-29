@@ -13,6 +13,8 @@ interface Project {
   tech: string[];
   github: string;
   demo?: string;
+  demoTooltip?: string;
+  isDemoDisabled?: boolean;
 }
 
 interface ProjectCardProps {
@@ -38,11 +40,6 @@ export const ProjectCard = ({ project, soundKey }: ProjectCardProps) => {
 
     return () => clearTimeout(timer);
   }, [showTooltip]);
-
-  const handleOfflineDemoClick = () => {
-    setShowTooltip((prev) => !prev);
-    trackEvent('project_demo_offline_click', { project: project.title });
-  };
 
   // !!! Changed code above !!!
 
@@ -167,23 +164,33 @@ export const ProjectCard = ({ project, soundKey }: ProjectCardProps) => {
                 <span>Live Demo</span>
               </a>
             ) : (
-              <button
-                type="button"
-                className={`${styles.linkBtn} ${styles.disabledBtn}`}
-                onClick={handleOfflineDemoClick}
-                onMouseLeave={() => setShowTooltip(false)}
-                aria-label="Live demo is temporarily unavailable"
-              >
-                <ExternalLink size={18} />
-                <span>Live Demo</span>
+              <div className={styles.tooltipWrapper}>
+                <button
+                  type="button"
+                  className={`${styles.linkBtn} ${project.isDemoDisabled ? styles.disabledBtn : ''}`}
+                  onClick={() => {
+                    setShowTooltip((prev) => !prev);
+                    trackEvent(
+                      project.isDemoDisabled
+                        ? 'project_demo_offline_click'
+                        : 'project_demo_self_click',
+                      { project: project.title }
+                    );
+                  }}
+                  onMouseLeave={() => setShowTooltip(false)}
+                  aria-label={project.demoTooltip}
+                >
+                  <ExternalLink size={18} />
+                  <span>Live Demo</span>
+                </button>
 
                 <span
                   className={`${styles.tooltip} ${showTooltip ? styles.tooltipVisible : ''}`}
                   role="tooltip"
                 >
-                  Sorry, demo is temporarily doesn't work (server maintenance)
+                  {project.demoTooltip}
                 </span>
-              </button>
+              </div>
             )}
           </div>
         </RevealOnScroll>
