@@ -73,9 +73,8 @@ export const SkillsSection = () => {
 
         <div className={styles.grid}>
           {skills.map((skill, index) => (
-            <RevealOnScroll delay={100}>
+            <RevealOnScroll key={skill.name} delay={100 + index * 50}>
               <div
-                key={index}
                 className={styles.card}
                 style={{ '--hover-color': skill.color } as React.CSSProperties}
                 onClick={() => playSound(skill.soundKey, { volume: 1 })}
