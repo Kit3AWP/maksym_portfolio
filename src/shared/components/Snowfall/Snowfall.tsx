@@ -35,7 +35,7 @@ export const Snowfall = () => {
 
     resizeCanvas();
 
-    const count = window.innerWidth < 768 ? 18 : 35;
+    const count = window.innerWidth < 768 ? 20 : 36;
     const flakes: Snowflake[] = Array.from({ length: count }, () => ({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,

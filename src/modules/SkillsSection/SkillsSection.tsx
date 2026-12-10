@@ -13,8 +13,8 @@ import {
 import { TbApi } from 'react-icons/tb';
 import { BsRobot } from 'react-icons/bs';
 import { MonitorSmartphone } from 'lucide-react';
-import styles from './SkillsSection.module.scss';
 import { RevealOnScroll } from '../../shared/components/RevealOnScroll';
+import styles from './SkillsSection.module.scss';
 
 export const SkillsSection = () => {
   const skills: {
@@ -49,6 +49,8 @@ export const SkillsSection = () => {
 
   const { playSound } = useSound();
 
+  const isMobile = window.innerWidth < 639;
+
   return (
     <section id="skills" className={styles.skillsSection}>
       <div className={styles.container}>
@@ -73,7 +75,7 @@ export const SkillsSection = () => {
 
         <div className={styles.grid}>
           {skills.map((skill, index) => (
-            <RevealOnScroll key={skill.name} delay={100 + index * 50}>
+            <RevealOnScroll key={skill.name} delay={isMobile ? 100 : 100 + index * 50}>
               <div
                 className={styles.card}
                 style={{ '--hover-color': skill.color } as React.CSSProperties}

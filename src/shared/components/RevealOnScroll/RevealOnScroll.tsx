@@ -5,15 +5,17 @@ import styles from './RevealOnScroll.module.scss';
 interface RevealOnScrollProps {
   children: ReactNode;
   delay?: number;
+  threshold?: number;
   className?: string;
 }
 
 export const RevealOnScroll = ({
   children,
   delay = 0,
+  threshold = 0.2,
   className = '',
 }: RevealOnScrollProps) => {
-  const { ref, isInView } = useInView();
+  const { ref, isInView } = useInView({ threshold });
 
   return (
     <div

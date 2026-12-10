@@ -3,8 +3,10 @@ import { RevealOnScroll } from '../../shared/components/RevealOnScroll';
 import styles from './AboutSection.module.scss';
 
 export const AboutSection = () => {
+  const isMobile = window.innerWidth < 639;
+
   return (
-    <RevealOnScroll>
+    <RevealOnScroll threshold={isMobile ? 0.05 : 0.2}>
       <section id="about" className={styles.about}>
         <div className={styles.glassContainer}>
           <h2 className={styles.title}>
