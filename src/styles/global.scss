@@ -32,11 +32,14 @@ html {
 
 body {
   font-family: var(--font-primary), -apple-system, BlinkMacSystemFont;
-  background-color: var(--bg-main);
-  background-image: 
-    radial-gradient(at 0% 0%, rgba(17, 24, 39, 1) 0, transparent 60%), 
-    radial-gradient(at 50% 0%, rgba(24, 47, 110, 0.4) 0, transparent 60%), 
-    radial-gradient(at 100% 0%, rgba(17, 24, 39, 1) 0, transparent 60%);
+  background-color: #07080c;
+  background-image: linear-gradient(
+    to bottom right,
+    #101521 0%,
+    #0c1019 35%,
+    #090b12 70%,
+    #07080c 100%
+  );
   background-attachment: fixed;
   color: #fff;
   margin: 0;
